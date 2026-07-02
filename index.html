@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provenance — is this human-made?</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Content provenance, checked in your browser
+      </div>
+      <h1>Is this<br><em>human-made?</em></h1>
+      <p class="hero-sub">
+        Drop a photo, video, or audio file. We read its <b>content credential</b> —
+        the signed record of who made it and what tools touched it — using the same
+        C2PA standard now built into cameras, editing software, and AI tools.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="checker-panel">
+      <div id="drop" class="drop">
+        <div class="drop-icon">◧</div>
+        <p><b>Drop a file here</b> or click to choose one</p>
+        <p class="drop-hint">Images, video, or audio · nothing leaves your browser</p>
+      </div>
+      <input type="file" id="fileInput" hidden accept="image/*,video/*,audio/*">
+      <p id="status" class="status">Loading verifier…</p>
+      <div id="result"></div>
+    </section>
+
+    <section class="explainer">
+      <div class="explainer-card">
+        <span class="explainer-icon">◐</span>
+        <h3>Most files will say "no credential" — that's expected</h3>
+        <p>
+          Content credentials are new. Only recent cameras, a handful of AI tools,
+          and some editing software sign this way so far. An old phone photo or a
+          random download almost certainly was never signed — that's not this tool
+          failing, that's just where the world is right now.
+        </p>
+      </div>
+
+      <div class="explainer-card">
+        <span class="explainer-icon">◈</span>
+        <h3>A credential is a record, not a truth detector</h3>
+        <p>
+          A valid signature confirms a file's history since the moment it was signed
+          — who signed it, what tool was used, what's changed since. It doesn't
+          independently verify every claim inside is accurate. Think chain of
+          custody, not lie detector.
+        </p>
+      </div>
+
+      <div class="explainer-card">
+        <span class="explainer-icon">◎</span>
+        <h3>Why this matters going forward</h3>
+        <p>
+          As AI-generated content becomes harder to tell apart from the real thing,
+          creators are starting to want a way to prove a human made their work. This
+          checker is step one — reading what's already signed. Signing your own new
+          work is the more useful next question.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built on the open <a href="https://c2pa.org" target="_blank" rel="noopener">C2PA</a> standard. Files are read locally — nothing is ever uploaded.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
